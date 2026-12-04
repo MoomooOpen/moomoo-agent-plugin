@@ -1,21 +1,17 @@
 {
   "name": "moomoo-agent-plugins",
-  "icon": "../assets/moomoo.png",
-  "displayName": "moomoo Agent Plugins",
   "owner": {
     "name": "moomoo"
   },
   "metadata": {
     "description": "moomoo MCP plugin collection — quotes, stock screening, news, and trading",
-    "version": "1.0.0",
-    "pluginRoot": "."
+    "version": "1.0.0"
   },
   "plugins": [
     {
       "name": "moomoo-mcp",
-      "source": "https://github.com/MoomooOpen/moomoo-agent-plugin.git",
-      "description": "All-in-one moomoo MCP plugin for quotes, screening, news, and trading",
-      "icon": "../assets/moomoo.png"
+      "source": "./",
+      "description": "All-in-one moomoo MCP plugin for quotes, screening, news, and trading"
     }
   ]
 }
