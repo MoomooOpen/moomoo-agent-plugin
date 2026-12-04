@@ -69,7 +69,7 @@ Each platform reads its own manifest and MCP config independently — no conflic
 All platforms connect to the same remote MCP service:
 
 ```
-https://mcp.moomoo.com/mcp
+https://mcp.moomoo.com/partner/mcp
 ```
 
 Protocol: Streamable HTTP (some clients display this as HTTP)
@@ -178,7 +178,7 @@ Any tool supporting the [Agent Plugins](https://agent-plugins.org) standard can 
 1. When the IDE / CLI starts, it scans the corresponding marketplace or plugin manifest
 2. Discovers the moomoo-mcp plugin and pulls it via git from `https://github.com/MoomooOpen/moomoo-agent-plugin.git`
 3. The user sees it in the plugin directory and can install / enable it
-4. Once installed, loads the MCP config, connects to `https://mcp.moomoo.com/mcp`, and loads skills
+4. Once installed, loads the MCP config, connects to `https://mcp.moomoo.com/partner/mcp`, and loads skills
 
 ## Marketplace Configuration
 
