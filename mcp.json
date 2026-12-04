@@ -3,7 +3,7 @@
   "mcpServers": {
     "moomoo-mcp": {
       "type": "streamable-http",
-      "url": "https://mcp.moomoo.com/mcp"
+      "url": "https://mcp.moomoo.com/partner/mcp"
     }
   }
 }
