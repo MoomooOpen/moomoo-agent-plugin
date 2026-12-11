@@ -3,7 +3,7 @@
   "name": "moomoo-mcp",
   "displayName": "moomoo",
   "version": "1.0.1",
-  "description": "Access moomoo market data, stock screening, research, and real or simulated trading through the moomoo MCP server.",
+  "description": "Access moomoo market data, stock screening, research, and read-only account queries through the moomoo MCP server.",
   "logo": "assets/moomoo.png",
   "suggestedPrompts": [
     "Show me the latest quote and price trend for Apple",

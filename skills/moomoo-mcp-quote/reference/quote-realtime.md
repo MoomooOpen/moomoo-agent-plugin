@@ -325,7 +325,7 @@ Retrieve historical K-line data for a specified time range, with pagination towa
 | Value | Meaning |
 |-------|---------|
 | 0 | Exclude pre/post-market (default) |
-| 1 | Include pre/post-market (US 1-minute K-lines only) |
+| 1 | Include pre/post-market (US 1-minute K-lines for `quote_cur_kline`; US intraday K-lines for `quote_history_kline`) |
 | 2 | Include overnight (US) |
 
 ### Response — cur_kline: `data.kline_list[]`

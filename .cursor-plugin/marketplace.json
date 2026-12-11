@@ -4,14 +4,14 @@
     "name": "moomoo"
   },
   "metadata": {
-    "description": "moomoo MCP plugin collection — quotes, stock screening, news, and trading",
+    "description": "moomoo MCP plugin collection — quotes, stock screening, news, and read-only account queries",
     "version": "1.0.0"
   },
   "plugins": [
     {
       "name": "moomoo-mcp",
       "source": "./",
-      "description": "All-in-one moomoo MCP plugin for quotes, screening, news, and trading"
+      "description": "moomoo MCP plugin for quotes, screening, news, and read-only account queries"
     }
   ]
 }

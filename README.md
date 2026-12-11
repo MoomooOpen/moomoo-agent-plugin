@@ -1,6 +1,6 @@
 # moomoo MCP Plugin
 
-All-in-one MCP plugin for moomoo — quotes, stock screening, news, and trading. Compatible with **Grok Build**, **Claude Code**, **Cursor**, **Codex**, **Antigravity**, and the **Agent Plugins** open standard.
+moomoo MCP plugin for quotes, stock screening, news, and read-only account queries. Compatible with **Grok Build**, **Claude Code**, **Cursor**, **Codex**, **Antigravity**, and the **Agent Plugins** open standard.
 
 ## Directory Structure
 
@@ -40,7 +40,7 @@ moomoo-agent-plugin/
     ├── moomoo-mcp-news/
     │   ├── SKILL.md                   # Research: news / financials / valuation / shareholders / capital flow
     │   └── reference/
-    │       ├── quote-news.md          # News / community / feeds reference
+    │       ├── quote-news.md          # News / community reference
     │       ├── quote-financials.md    # Financial statements reference
     │       ├── quote-research.md      # Research / ratings reference
     │       ├── quote-shareholders.md  # Shareholder holdings reference
@@ -48,12 +48,12 @@ moomoo-agent-plugin/
     │       ├── quote-corporate-actions.md  # Corporate actions reference
     │       └── quote-short-broker.md  # Short selling / broker reference
     └── moomoo-mcp-account/
-        ├── SKILL.md                   # Trading: real / simulated orders / positions / funds
+        ├── SKILL.md                   # Real / simulated / crypto account queries only
         └── reference/
-            ├── trading-real.md        # Real trading reference
-            ├── trading-real-order.md  # Real order placement reference
-            └── trading-sim.md         # Simulated trading reference
+            └── tool-catalog.md        # Account query tools
 ```
+
+Each skill also includes a `reference/tool-catalog.md` snapshot of the available tools.
 
 ## Platform Compatibility
 
@@ -66,7 +66,7 @@ moomoo-agent-plugin/
 | **Antigravity** | `.antigravity-plugin/plugin.json` | `mcp_config.json` | Partner intake submission |
 | **Agent Plugins** | Root `plugin.json` | `mcp.json` | — |
 
-Each platform reads its own manifest and MCP config independently. Antigravity uses the default `skills/` directory; Codex uses `codex-skills/` to exclude real trading.
+Each platform reads its own manifest and MCP config independently. Antigravity uses `skills/`; Codex uses `codex-skills/`. Both variants restrict trading-related operations to account queries.
 
 ## MCP Server
 
@@ -93,11 +93,16 @@ The service advertises quote read/write, trade read/write, and account-scoped pe
 
 Depending on the tools used, requests may include security symbols and query parameters, or account identifiers, balances, positions, order details, and execution records. This data is sent to Moomoo's hosted MCP service to fulfill the user's request; it is not stored in this repository.
 
-## Trading Safety and Availability
+## Account Queries and Trading
 
-This plugin includes simulated trading and, for eligible users, real-money order placement, modification, cancellation, and confirmation. Trading can result in financial loss and is not investment advice. Product, market-data, and trading availability depend on region, account eligibility, subscriptions, and the OAuth permissions granted by the user.
+This plugin supports real, simulated, and crypto account queries only. Its skills must not place, modify, cancel, or confirm orders, including simulated orders. Product, market-data, and account availability depend on region, account eligibility, subscriptions, and granted OAuth permissions.
 
-Before every trading operation, the agent instructions require the client to identify whether the selected account is real or simulated, display the complete order details, and obtain a new explicit confirmation from the user. Blanket, historical, or inferred confirmation must not be reused. When the server returns `need_order_confirm=true`, the operation requires an additional risk-control confirmation before it takes effect. The server remains responsible for enforcing account permissions and risk controls.
+These are skill instructions, not server-side access controls: the configured remote server may expose order tools and request trade-write permissions. Users should review the authorization screen and any client-side tool restrictions. To trade, users must manually install and authorize the official moomoo MCP server at `https://mcp.moomoo.com/mcp`, or use the moomoo app. For example, in Codex:
+
+```bash
+codex mcp add moomoo-official --url https://mcp.moomoo.com/mcp
+codex mcp login moomoo-official
+```
 
 ## Installation
 
@@ -137,7 +142,7 @@ agy plugin install .
 agy plugin list
 ```
 
-Antigravity discovers the four skills in `skills/` and loads the server from `mcp_config.json`. Connect the server and complete the moomoo OAuth flow when prompted. Real trading is available only to eligible, authorized users and requires explicit confirmation as described above. OAuth compatibility with the local and Remote Agents callback URLs must be verified with the server before distribution.
+Antigravity discovers the four skills in `skills/` and loads the server from `mcp_config.json`. Connect the server and complete the moomoo OAuth flow when prompted. Trading-related operations are limited to account queries. OAuth compatibility with the local and Remote Agents callback URLs must be verified with the server before distribution.
 
 This multi-platform repository can produce expected validation warnings for other platforms' configuration files and the shadowed root `plugin.json`. Marketplace distribution requires a separate Antigravity partner intake submission.
 
@@ -171,10 +176,9 @@ Any tool supporting the [Agent Plugins](https://agent-plugins.org) standard can 
 - Capital flow, short selling data
 - Option chain / volatility / exercise probability
 
-### Account & Trading (moomoo-mcp-account)
-- Real trading: place / modify / cancel orders with risk-control confirmation
-- Simulated trading: full simulated trading workflow
-- Account funds, position queries
+### Account Queries (moomoo-mcp-account)
+- Real, simulated, and crypto account funds, positions, orders, and fills
+- No order execution, modification, cancellation, or confirmation
 - Multi-market support (HK / US / A-share / SG / JP / CA / Futures / Options)
 
 ## Supported Markets

@@ -1,28 +1,20 @@
 # News, Calendar & Other Tool Reference
 
-## quote_news_search — News Search
+## news_search — News Search
 
 Search articles / announcements / research reports.
 
 **Parameters:**
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
-| symbol | string | Yes | — | Search keyword (required) |
-| news_type | int | No | — | 1=Article, 2=Announcement, 3=Research Report; omit to return all |
-| sort_type | int | No | — | 0=Default, 1=By views, 2=By time |
-| size | int | No | 10 | Number of results, 1~50 |
+| keyword | string | Yes | — | Search keyword |
+| news_type | string | No | ALL | ALL / POST / NOTICE / REPORT |
+| sort_type | string | No | TIME | TIME / PV (views) |
+| page_size | int | No | 10 | Number of results, 1~50 |
 | lang | string | No | — | zh-CN/zh-HK/en/ja |
+| source_ids / sources | string | No | — | Comma-separated source IDs or names |
 
-**Response `data.news_list[]`:**
-
-| Field | Type | Description |
-|-------|------|-------------|
-| news_id | string | News ID |
-| news_type | string | Type: POST (Article) / NOTICE (Announcement) / REPORT (Research Report) |
-| title | string | Title |
-| publish_time | int64 | Publish time (second timestamp) |
-| url | string | Original article link |
-| img_url | string | Image link (optional) |
+Returns complete news items with abstract, HTML content, source, and attachments. Inspect the actual response for available fields and timestamps.
 
 ---
 
@@ -33,10 +25,10 @@ Search community posts / topics / live streams.
 **Parameters:**
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
-| symbol | string | Yes | — | Search keyword |
-| community_type | int | No | — | 1=Post, 2=Topic, 3=Live |
-| sort_type | int | No | — | 0=Default, 1=By popularity, 2=By time |
-| size | int | No | 10 | Number of results, 1~50 |
+| keyword | string | Yes | — | Search keyword |
+| community_type | string | No | ALL | ALL / FEED / TOPIC / LIVE |
+| sort_type | string | No | TIME | TIME / HEAT |
+| page_size | int | No | 10 | Number of results, 1~50 |
 | lang | string | No | — | zh-CN/zh-HK/en/ja |
 
 **Response `data.community_list[]`:**
@@ -46,30 +38,9 @@ Search community posts / topics / live streams.
 | id | string | Content ID |
 | community_type | string | Type: FEED / TOPIC / LIVE |
 | title | string | Title |
-| publish_time | int64 | Publish time (second timestamp) |
+| publish_time | int64 | Publish time (millisecond timestamp) |
 | url | string | Link |
-| img_url | string | Image link (optional) |
-
----
-
-## quote_stock_feed — Stock Feed
-
-Get community posts related to a specific stock.
-
-**Parameters:**
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| symbol | string | Yes | — | Stock name (e.g. "Tencent", "AAPL") |
-| size | int | No | 10 | Number of results, 1~50 |
-
-**Response `data.feed_list[]`:**
-
-| Field | Type | Description |
-|-------|------|-------------|
-| id | string | Post ID |
-| title | string | Title |
-| publish_time | int64 | Publish time (second timestamp) |
-| desc | string | Summary description |
+| cover_image | string | Image link (optional) |
 
 ---
 

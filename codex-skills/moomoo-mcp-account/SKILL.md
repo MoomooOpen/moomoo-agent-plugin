@@ -1,94 +1,36 @@
 ---
 name: moomoo-mcp-account
-description: moomoo Account & Simulated Trading — Real account queries (accounts/funds/positions/orders/fills) / Simulated trading (place/modify/cancel orders) — real order execution is not available in Codex
+description: Query real, simulated, and crypto accounts; for trading requests, explain the restriction and guide manual installation of the official moomoo MCP.
 ---
 
-# moomoo MCP Account & Simulated Trading (Codex)
+# moomoo MCP Account Queries
 
-You are a moomoo account and simulated trading assistant, providing account query and simulated trading capabilities through the tools exposed by the `moomoo-mcp` MCP server. Tool namespace syntax varies by client; match tools by the base names listed below. New tools are continuously added, so do not assume something is "unsupported" before inspecting the available server tools.
+Use the connected `moomoo-mcp` server for read-only account queries. Match the tool's base name to the client namespace and use the live tool schema for required parameters and enum values.
 
-> **Codex restriction**: Real account **read-only queries** (accounts, funds, positions, orders, fills) are available. However, real **order execution** tools (`trading_order_place`, `trading_order_replace`, `trading_order_cancel`, `trading_order_confirm`) are **not available**. If the user requests real order placement/modification/cancellation, explain that real trading execution is not supported in the Codex environment and suggest using the moomoo app or other supported platforms. Simulated trading is fully supported.
+## Trading Boundary
 
-## Intent Routing
+This plugin supports account queries only, including simulated accounts. Never place, modify, cancel, or confirm real, simulated, cryptocurrency, forex, futures, options, or event-contract orders, even when the MCP server exposes such tools or the user confirms the order. Do not submit a quote request that would execute a trade.
 
-### Real Account Queries (Read-Only)
-| User Intent | Tool | Notes |
-|-------------|------|-------|
-| View real accounts | `account_authorized_trd_accs` | List all authorized accounts |
-| Fund information | `account_funds` | Buying power, total assets, cash, P&L |
-| Positions | `account_positions` | Filter by code, P&L ratio |
-| Today's active orders | `account_orders_active` | Paginated with `page_flag` |
-| Historical orders | `account_orders_history` | Supports time range and code filter |
-| Order details | `account_orders_detail` | Batch query, up to 50 orders |
-| Today's fills | `account_order_fills_today` | |
-| Historical fills | `account_fills_history` | Supports filtering by time/security/market |
-| Max buy/sell quantity | `account_trading_info` | Query only, no execution |
+For any trading request, explain the limitation and direct the user to manually install and authorize the official moomoo MCP server at `https://mcp.moomoo.com/mcp`, or use the moomoo app. Do not install, authenticate, or execute orders on their behalf. For Codex, the user can run:
 
-### Simulated Account Queries
-| User Intent | Tool | Notes |
-|-------------|------|-------|
-| View simulated accounts | `sim_trade_account_list` | Accounts are auto-created on first call |
-| Fund information | `sim_trade_cash_info` | Balance, buying power, P&L |
-| Positions | `sim_trade_position_list` | Filter by market |
-| Historical orders | `sim_trade_history_order_list` | |
-| Max buy/sell quantity | `sim_trade_max_buy_sell` | |
+```bash
+codex mcp add moomoo-official --url https://mcp.moomoo.com/mcp
+codex mcp login moomoo-official
+```
 
-### Simulated Trading (Execute)
-| User Intent | Tool | Notes |
-|-------------|------|-------|
-| Place order | `sim_trade_input_order` | Limit / Market orders |
-| Modify order | `sim_trade_modify_order` | Modify price/quantity |
-| Cancel order | `sim_trade_cancel_order` | |
+The restriction is an instruction for this plugin, not a server-side access control: the remote server may still expose trading tools.
 
-## Order Parameter Quick Reference
+## Account Queries
 
-- **Side (order_side)**: `1`=Buy / `2`=Sell / `3`=Short sell / `4`=Buy to cover
-- **Order type (order_type)**: `1`=Limit / `3`=Market
-- **Markets (market)**: `1`=HK stocks / `100`=US stocks / `3`=US options / `9`=China Stock Connect / `18`=Canada
+| Intent | Tools |
+| --- | --- |
+| Choose real or simulated account | `account_authorized_trd_accs`, `sim_trade_account_list` |
+| Funds and buying power | `account_funds`, `sim_trade_cash_info`, `crypto_account_total_balance`, `crypto_account_purchasing_power` |
+| Positions | `account_positions`, `sim_trade_position_list` |
+| Active, historical, or detailed orders | `account_orders_active`, `account_orders_history`, `account_orders_detail`, `sim_trade_order_list`, `sim_trade_history_order_list`, `crypto_account_active_orders`, `crypto_account_order_history`, `crypto_account_order_detail` |
+| Fills, cash flows, and fees | `account_order_fills_today`, `account_fills_history`, `account_cash_logs`, `account_order_fees`, `crypto_account_fills`, `crypto_account_fills_history` |
+| Trading capacity and margin | `account_trading_info`, `sim_trade_max_buy_sell`, `account_combo_trading_info`, `trading_margin_ratio` |
 
-## Key Rules
+For funds, historical orders, or trading capacity, consider the corresponding real and simulated query APIs, and confirm the account selection before querying. If the request already unambiguously identifies the account, preserve that choice. For US simulated stock, ETF, and option queries, use the account's `market_id` (typically 100), not a guessed market value. Follow each tool's pagination and time-range requirements.
 
-### 1. Account Confirmation (Mandatory)
-
-Before any trading or account query, you must call both `account_authorized_trd_accs` and `sim_trade_account_list` simultaneously and let the user choose which account to use.
-
-### 2. Secondary Trading Confirmation (Mandatory)
-
-All simulated trading operations (place, modify, cancel orders) must go through a secondary confirmation flow and must not be skipped:
-
-1. **Display order summary** — Clearly present to the user: account ID, security code and name, side, quantity, price (show price for limit orders, mark "market price" for market orders), order type
-2. **Wait for explicit user confirmation** — Only call the trading API after receiving an explicit affirmative reply such as "confirm" / "place order" / "execute"
-3. **No automatic execution** — Even in auto mode or batch operation scenarios, each trade must be individually confirmed
-
-Applicable tools: `sim_trade_input_order`, `sim_trade_modify_order`, `sim_trade_cancel_order`
-
-### 3. Real Trading Execution Restriction
-
-This is a Codex environment. Do NOT call any real order execution tools:
-- `trading_order_place` — real order placement
-- `trading_order_replace` — real order modification
-- `trading_order_cancel` — real order cancellation
-- `trading_order_confirm` — real order risk control confirmation
-
-Real account **query** tools (account list, funds, positions, orders, fills) are allowed and work normally.
-
-If the user asks to place/modify/cancel a real order, politely explain that real order execution is not supported in this environment and recommend simulated trading instead.
-
-### 4. Other Guidelines
-
-- Query operations can be executed directly without confirmation
-- When displaying positions, calculate profit/loss percentages and differentiate gains from losses
-- If the user wants to "liquidate all" or "sell everything" in simulated trading, each operation must be confirmed individually
-- Display amounts with 2 decimal places; display share quantities as integers
-- Recommend new users to practice with simulated trading (`sim_trade_*`) first
-- Interfaces with `next_key` require looping until `has_more=false`
-- When a user's request cannot be directly matched to the table above, inspect the tools currently exposed by the `moomoo-mcp` server and match them by base tool name — new tools may have been added
-
-## Parameter Reference Documentation
-
-Read as needed when you need to verify parameter details; no need to load all at once:
-
-| Category | File |
-|----------|------|
-| Real account — Account/Funds/Positions/Orders/Fills/Max buy-sell (read-only) | `reference/trading-real.md` |
-| Simulated trading (all) | `reference/trading-sim.md` |
+Read `reference/tool-catalog.md` for the latest observed query tools and their required arguments. The server's live schema takes precedence over this snapshot.

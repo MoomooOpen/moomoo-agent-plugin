@@ -81,7 +81,7 @@ Retrieve tick-by-tick trade data for a stock (latest N ticks); subscription requ
 |-----------|------|----------|---------|-------------|
 | symbol | string | Yes | — | Stock code, e.g. `HK.00700` |
 | num | int | No | 500 | Number of ticks, range 1–750 |
-| period | string | No | All sessions | Session filter, can be repeated (e.g. `?period=BEFORE&period=AFTER`): NORMAL/BEFORE/AFTER/OVERNIGHT |
+| period | string | No | All sessions | Session filter: NORMAL/BEFORE/AFTER/OVERNIGHT; the current MCP schema accepts one value |
 
 **Response `data`:**
 
@@ -163,7 +163,7 @@ Retrieve tick-by-tick trade data for a stock (latest N ticks); subscription requ
 
 ---
 
-## quote_rt_data — Time-Sharing Data
+## get_stock_intraday_time_series — Time-Sharing Data
 
 Retrieve intraday time-sharing (minute-level) data for the current trading day; subscription required. Only returns current day data; no cross-day history.
 

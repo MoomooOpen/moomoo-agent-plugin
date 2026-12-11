@@ -1,7 +1,7 @@
 {
   "name": "moomoo-mcp",
   "version": "1.0.1",
-  "description": "moomoo MCP plugin — quotes, stock screening, news, and simulated trading (real trading not supported)",
+  "description": "moomoo MCP plugin — quotes, stock screening, news, and read-only account queries",
   "author": {
     "name": "moomoo",
     "url": "https://www.moomoo.com"
@@ -10,13 +10,13 @@
   "repository": "https://github.com/MoomooOpen/moomoo-agent-plugin",
   "icon": "../assets/moomoo.png",
   "license": "MIT",
-  "keywords": ["moomoo", "stock", "quote", "finance", "mcp", "hongkong", "us-stock", "simulated-trading"],
+  "keywords": ["moomoo", "stock", "quote", "finance", "mcp", "hongkong", "us-stock", "account"],
   "skills": "./codex-skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "moomoo MCP",
-    "shortDescription": "Finance plugin for HK/US/A-share quotes, screening, news, and simulated trading",
-    "longDescription": "Connect to moomoo securities data services via moomoo MCP Server. Provides real-time quotes, K-lines, order book, time & sales, multi-factor stock screening, warrant & option screening, IPO listings, news/announcements/research reports, financial statements, valuation analysis, analyst ratings, shareholder holdings, capital flow, economic calendar, and simulated trading capabilities. Note: real account trading and web3 transactions are not supported in the Codex environment.",
+    "shortDescription": "Finance plugin for quotes, screening, news, and read-only account queries",
+    "longDescription": "Connect to moomoo securities data services for quotes, K-lines, screening, news, financial statements, valuation, holdings, capital flow, and account queries. This plugin does not execute, modify, cancel, or confirm real or simulated orders.",
     "developerName": "moomoo",
     "category": "Finance",
     "capabilities": ["Read"],
