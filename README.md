@@ -1,6 +1,6 @@
 # moomoo MCP Plugin
 
-All-in-one MCP plugin for moomoo — quotes, stock screening, news, and trading. Compatible with **Grok Build**, **Claude Code**, **Cursor**, **Codex**, and the **Agent Plugins** open standard.
+All-in-one MCP plugin for moomoo — quotes, stock screening, news, and trading. Compatible with **Grok Build**, **Claude Code**, **Cursor**, **Codex**, **Antigravity**, and the **Agent Plugins** open standard.
 
 ## Directory Structure
 
@@ -9,6 +9,7 @@ moomoo-agent-plugin/
 ├── plugin.json                        # Agent Plugins open standard manifest
 ├── mcp.json                           # Cursor MCP config
 ├── .mcp.json                          # Codex / Claude Code MCP config
+├── mcp_config.json                    # Antigravity MCP config
 ├── assets/
 │   └── moomoo.png                     # Plugin icon
 ├── .claude-plugin/
@@ -19,6 +20,8 @@ moomoo-agent-plugin/
 │   └── marketplace.json               # Cursor Team Marketplace registration
 ├── .codex-plugin/
 │   └── plugin.json                    # Codex plugin manifest
+├── .antigravity-plugin/
+│   └── plugin.json                    # Antigravity plugin manifest
 ├── .agents/plugins/
 │   └── marketplace.json               # Codex marketplace registration
 └── skills/
@@ -60,9 +63,10 @@ moomoo-agent-plugin/
 | **Claude Code** | `.claude-plugin/plugin.json` | `.mcp.json` | `.claude-plugin/marketplace.json` |
 | **Cursor** | `.cursor-plugin/plugin.json` | `mcp.json` | `.cursor-plugin/marketplace.json` |
 | **Codex** | `.codex-plugin/plugin.json` | `.mcp.json` | `.agents/plugins/marketplace.json` |
+| **Antigravity** | `.antigravity-plugin/plugin.json` | `mcp_config.json` | Partner intake submission |
 | **Agent Plugins** | Root `plugin.json` | `mcp.json` | — |
 
-Each platform reads its own manifest and MCP config independently — no conflicts. The `skills/` directory is shared across all platforms with an identical format.
+Each platform reads its own manifest and MCP config independently. Antigravity uses the default `skills/` directory; Codex uses `codex-skills/` to exclude real trading.
 
 ## MCP Server
 
@@ -80,7 +84,7 @@ The hosted MCP server uses an OAuth authorization-code flow with PKCE. Users aut
 
 Runtime network endpoints:
 
-- `https://mcp.moomoo.com/mcp` — MCP requests and OAuth protected-resource discovery
+- `https://mcp.moomoo.com/partner/mcp` — MCP requests; the same host provides OAuth discovery
 - `https://webapi.moomoo.com/oauth2/*` — OAuth client registration, authorization, token, and revocation operations
 - `https://passport.moomoo.com` — Moomoo sign-in and MFA during authorization
 - `https://open.moomoo.com` — product documentation and account authorization pages
@@ -122,6 +126,20 @@ Cursor automatically reads `.cursor-plugin/marketplace.json`.
 ```bash
 codex plugin marketplace add MoomooOpen/moomoo-agent-plugin
 ```
+
+### Antigravity
+
+From a local checkout, validate and install the plugin using the Antigravity CLI:
+
+```bash
+agy plugin validate .
+agy plugin install .
+agy plugin list
+```
+
+Antigravity discovers the four skills in `skills/` and loads the server from `mcp_config.json`. Connect the server and complete the moomoo OAuth flow when prompted. Real trading is available only to eligible, authorized users and requires explicit confirmation as described above. OAuth compatibility with the local and Remote Agents callback URLs must be verified with the server before distribution.
+
+This multi-platform repository can produce expected validation warnings for other platforms' configuration files and the shadowed root `plugin.json`. Marketplace distribution requires a separate Antigravity partner intake submission.
 
 ### Agent Plugins
 
