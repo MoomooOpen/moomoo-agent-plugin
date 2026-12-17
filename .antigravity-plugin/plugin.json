@@ -1,14 +1,15 @@
 {
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
-  "name": "moomoo-mcp",
+  "name": "moomoo",
   "displayName": "moomoo",
   "version": "1.0.1",
   "description": "Access moomoo market data, stock screening, research, and read-only account queries through the moomoo MCP server.",
   "logo": "assets/moomoo.png",
   "suggestedPrompts": [
-    "Show me the latest quote and price trend for Apple",
-    "Screen Hong Kong stocks with PE below 15 and ROE above 15%",
-    "Find the latest news about Tesla"
+    "Using moomoo, show the latest Apple quote and price trend.",
+    "Using moomoo, screen Hong Kong stocks with P/E below 15 and ROE above 15%.",
+    "Using moomoo, find the latest Tesla news and financial reports.",
+    "Using moomoo, show my portfolio holdings and today's profit and loss."
   ],
   "author": {
     "name": "moomoo",
@@ -17,5 +18,5 @@
   "homepage": "https://open.moomoo.com",
   "repository": "https://github.com/MoomooOpen/moomoo-agent-plugin",
   "license": "MIT",
-  "keywords": ["moomoo", "stock", "trading", "quote", "finance", "mcp", "hongkong", "us-stock"]
+  "keywords": ["moomoo", "stock", "market-data", "quote", "finance", "mcp", "hongkong", "us-stock"]
 }

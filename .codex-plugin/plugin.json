@@ -11,7 +11,7 @@
   "icon": "../assets/moomoo.png",
   "license": "MIT",
   "keywords": ["moomoo", "stock", "quote", "finance", "mcp", "hongkong", "us-stock", "account"],
-  "skills": "./codex-skills/",
+  "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "moomoo MCP",
